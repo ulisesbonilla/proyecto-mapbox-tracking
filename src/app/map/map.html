@@ -1,0 +1,17 @@
+<mgl-map
+  [style]="'mapbox://styles/mapbox/streets-v9'"
+  [zoom]="[12]"
+  [center]="[lng, lat]"
+  [accessToken]="mapboxToken"
+  style="height:400px"
+>
+
+<mgl-marker [lngLat]="[lng, lat]">
+
+<div (click)="showMessage()">
+📍
+</div>
+
+</mgl-marker>
+
+</mgl-map>

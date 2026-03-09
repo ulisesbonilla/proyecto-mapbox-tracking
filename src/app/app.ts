@@ -1,12 +1,26 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { MapComponent } from './map/map';
+import { AnimatedCard } from './animated-card/animated-card';
+import { TrackingDirective } from './tracking';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [
+    MapComponent,
+    AnimatedCard,
+    TrackingDirective
+  ],
+  templateUrl: './app.html'
 })
 export class App {
-  protected readonly title = signal('proyecto-mapbox-tracking');
+
+  clicks$: Observable<number>;
+
+  constructor(private store: Store<{clicks:number}>){
+    this.clicks$ = store.select('clicks');
+  }
+
 }
